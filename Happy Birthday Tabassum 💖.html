@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Tabassum 💖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap">
+<style>
+:root{--bg1:#1a0517;--bg2:#4a0d3a;--pink:#ff4d8d;--rose:#ff9ec4;--gold:#ffd9a0;--text:#fff0f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg1) 75%);color:var(--text);font-family:'Poppins',system-ui,sans-serif;overflow:hidden}
+#hearts,#confetti{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;filter:drop-shadow(0 0 6px rgba(255,77,141,.7))}
+@keyframes rise{0%{transform:translateY(0) translateX(0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.1) rotate(var(--r));opacity:0}}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .9s,transform .9s}
+.hide{opacity:0;transform:scale(1.15);pointer-events:none}
+/* Lock */
+.bigheart{font-size:78px;animation:beat 1.2s infinite;filter:drop-shadow(0 0 22px var(--pink))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.lock h1{font-family:'Dancing Script',cursive;font-size:2.2rem;margin:14px 0 6px;color:var(--rose)}
+.lock p{font-weight:300;opacity:.8;margin-bottom:22px;font-size:.95rem}
+.box{display:flex;gap:10px;width:min(340px,100%)}
+.box input{flex:1;min-width:0;padding:14px 16px;border-radius:30px;border:1.5px solid rgba(255,158,196,.5);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:1rem;outline:none;text-align:center;letter-spacing:2px;backdrop-filter:blur(6px)}
+.box input:focus{border-color:var(--pink);box-shadow:0 0 18px rgba(255,77,141,.5)}
+.box button{padding:0 22px;border:0;border-radius:30px;background:linear-gradient(135deg,#ff4d8d,#ff7eb3);color:#fff;font:600 1.2rem 'Poppins',sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(255,77,141,.6)}
+.err{height:22px;margin-top:12px;color:#ffb3cf;font-size:.9rem}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+/* Birthday */
+.bd{opacity:0;pointer-events:none}
+.bd.show{opacity:1;pointer-events:auto}
+.hb{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.6rem,12vw,5rem);line-height:1.1;color:#fff;text-shadow:0 0 12px var(--pink),0 0 34px var(--pink)}
+.hb span{display:inline-block;opacity:0;transform:translateY(40px) scale(.4) rotate(-12deg);animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.name{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(3.4rem,17vw,7rem);margin:4px 0 6px;background:linear-gradient(90deg,#ff9ec4,#ffd9a0,#ff4d8d,#ff9ec4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,glow 2s ease-in-out infinite alternate;opacity:0}
+.name.show{opacity:1;transition:opacity 1.2s}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes glow{from{filter:drop-shadow(0 0 6px rgba(255,77,141,.6))}to{filter:drop-shadow(0 0 22px rgba(255,77,141,1))}}
+.msg{max-width:420px;font-weight:300;line-height:1.8;font-size:1.05rem;min-height:5.4em;color:var(--gold)}
+.msg b{font-weight:600;color:var(--rose)}
+.btn{margin-top:20px;padding:12px 28px;border:0;border-radius:30px;background:linear-gradient(135deg,#ff4d8d,#ff7eb3);color:#fff;font:600 1rem 'Poppins',sans-serif;cursor:pointer;box-shadow:0 0 22px rgba(255,77,141,.6);opacity:0;transition:opacity 1s}
+.btn.show{opacity:1}
+.balloon{position:fixed;bottom:-120px;width:54px;height:68px;border-radius:50% 50% 48% 48%;animation:float linear forwards;opacity:.9}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:60px;background:rgba(255,255,255,.5)}
+@keyframes float{to{transform:translateY(-130vh) translateX(var(--dx))}}
+#hearts,#confetti{z-index:30}
+.menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;max-width:380px;opacity:0;pointer-events:none;transition:opacity 1s}
+.menu.show{opacity:1;pointer-events:auto}
+.mb{padding:10px 16px;border:0;border-radius:24px;background:linear-gradient(135deg,#ff4d8d,#ff7eb3);color:#fff;font:600 .9rem 'Poppins',sans-serif;cursor:pointer;box-shadow:0 0 16px rgba(255,77,141,.5)}
+.mb.bad{background:rgba(255,255,255,.15);box-shadow:none;transition:transform .25s}
+.panel{position:fixed;inset:0;z-index:20;background:rgba(26,5,23,.94);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;overflow:auto;opacity:0;pointer-events:none;transition:opacity .5s}
+.panel.on{opacity:1;pointer-events:auto}
+.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,158,196,.5);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer;z-index:5}
+.ph{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose);margin-bottom:10px}
+.pp{color:var(--gold);font-weight:300;margin-top:14px;min-height:1.5em}
+.sub{color:var(--gold);margin-top:6px;font-weight:300}
+.ily{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.8rem,15vw,5rem);color:#fff;text-shadow:0 0 14px var(--pink),0 0 40px var(--pink);animation:beat 1.2s infinite}
+.qa{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px;min-height:60px}
+.qn{opacity:.7;font-size:.85rem}
+/* cake */
+.cake{position:relative;width:240px;margin-top:30px}
+.cds{display:flex;justify-content:space-around;position:relative;z-index:2;padding:0 14px}
+.cd{position:relative;width:30px;height:72px;display:flex;justify-content:center;align-items:flex-end;cursor:pointer}
+.cd u{display:block;width:12px;height:46px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#ff9ec4 6px,#ff9ec4 12px)}
+.fl{position:absolute;left:50%;top:2px;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c0,#ffb100 60%,#ff6a00);box-shadow:0 0 16px 4px rgba(255,170,0,.7);transform-origin:50% 100%;animation:flick .25s infinite alternate;opacity:0;transition:opacity .3s}
+.fl.on{opacity:1}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+.l1{height:56px;margin:0 20px;background:linear-gradient(#ffd9a0,#f5b97a);border-radius:12px 12px 0 0}
+.l2{height:70px;background:linear-gradient(#ff9ec4,#ff4d8d);border-radius:12px 12px 0 0}
+.pl{height:10px;width:280px;margin-left:-20px;background:#fff;border-radius:6px;opacity:.9}
+/* letter */
+.env{position:relative;width:min(280px,84vw);height:180px;background:#e0457f;cursor:pointer;perspective:800px;margin-top:20px;border-radius:6px;box-shadow:0 0 30px rgba(255,77,141,.4)}
+.env .front{position:absolute;inset:0;background:linear-gradient(#ff7eb3,#ff4d8d);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:6px}
+.env .flap{position:absolute;top:0;left:0;width:100%;height:52%;background:#d63a75;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.env.open .flap{transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:34px;z-index:3;transition:opacity .4s;animation:beat 1.2s infinite}
+.env.open .seal{opacity:0}
+.card{display:none;width:min(340px,90vw);min-height:260px;max-height:70vh;overflow:auto;background:#fff8f0;color:#5a2a3a;border-radius:10px;padding:22px;font-family:'Dancing Script',Georgia,serif;font-size:1.3rem;line-height:1.5;text-align:left;white-space:pre-wrap;box-shadow:0 0 40px rgba(255,77,141,.5)}
+.card.in{animation:pop2 .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop2{from{opacity:0;transform:scale(.5) translateY(60px)}to{opacity:1;transform:none}}
+/* gift */
+.gift{position:relative;width:140px;height:140px;margin:50px 0 20px;cursor:pointer;animation:wob 1.4s infinite}
+.gbody{position:absolute;bottom:0;width:140px;height:100px;border-radius:6px;background:linear-gradient(90deg,#ff4d8d 42%,#ffd9a0 42% 58%,#ff4d8d 58%)}
+.glid{position:absolute;top:12px;left:-8px;width:156px;height:36px;border-radius:6px;z-index:2;background:linear-gradient(90deg,#ff7eb3 42%,#ffe6bd 42% 58%,#ff7eb3 58%);transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .8s}
+.glid::before{content:"🎀";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:34px}
+.gift.open{animation:none}
+.gift.open .glid{transform:translateY(-90px) rotate(-25deg);opacity:0}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.reveal{opacity:0;transform:scale(.3);transition:all .8s cubic-bezier(.2,1.6,.4,1)}
+.reveal.in{opacity:1;transform:none}
+/* fireworks */
+#fw{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.fwt{position:relative;z-index:2;pointer-events:none;font-family:'Dancing Script',cursive;font-size:2.6rem;color:#fff;text-shadow:0 0 14px var(--pink);opacity:.9}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+<div class="panel" id="panel"><button class="x" id="px" aria-label="Close">✕</button><div id="pc"></div></div>
+
+<div class="screen lock" id="lock">
+  <div class="bigheart">💖</div>
+  <h1>Ekta surprise ache…</h1>
+  <p>Password dao, tarpor dekhte parbe 💌</p>
+  <div class="box">
+    <input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="characters">
+    <button id="go" aria-label="Open">❤</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div class="screen bd" id="bd">
+  <div class="hb" id="hb"></div>
+  <div class="name" id="name">Tabassum</div>
+  <div class="msg" id="msg"></div>
+  <div class="menu" id="again"><button class="mb" data-f="cake">🎂 Cake</button><button class="mb" data-f="letter">💌 Letter</button><button class="mb" data-f="gift">🎁 Gift</button><button class="mb" data-f="fw">🎆 Fireworks</button><button class="mb" data-f="quiz">🎮 Quiz</button><button class="mb" data-f="love">❤ I LOVE YOU</button></div>
+</div>
+
+<script>
+(function(){
+var PASS="AHSAN";
+var $=function(id){return document.getElementById(id)};
+var hearts=$("hearts"),emojis=["❤","💖","💗","💕","💘","🌸","✨"];
+function heart(){
+  var h=document.createElement("div");h.className="heart";
+  h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*26)+"px";
+  h.style.setProperty("--dx",(Math.random()*120-60)+"px");
+  h.style.setProperty("--r",(Math.random()*60-30)+"deg");
+  var d=5+Math.random()*6;h.style.animationDuration=d+"s";
+  hearts.appendChild(h);setTimeout(function(){h.remove()},d*1000);
+}
+var rate=700,timer;
+function loop(){heart();timer=setTimeout(loop,rate)}
+loop();
+
+function tryOpen(){
+  if($("pw").value.trim().toUpperCase()===PASS){unlock()}
+  else{
+    var b=document.querySelector(".box");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    $("err").textContent="Ei password ta thik na 🙈 abar try koro";
+  }
+}
+$("go").onclick=tryOpen;
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen()});
+
+var lines=["Tumi amar jibon-er shobcheye shundor golpo 💕","Tumi hasle amar pura duniya <b>alo</b> hoye jay ✨","Ajker din ta shudhu <b>tomar</b> jonno, Tabassum ❤","Always tomar pashe thakbo. Love you endlessly 💖"];
+var typing;
+function type(){
+  var el=$("msg"),li=0;
+  (function next(){
+    if(li>=lines.length){$("again").classList.add("show");return}
+    var txt=lines[li],tmp=document.createElement("div");tmp.innerHTML=txt;
+    var plain=tmp.textContent,i=0;el.innerHTML="";
+    (function ch(){
+      i++;
+      // reveal progressively while keeping tags: simple approach
+      el.innerHTML=revealHTML(txt,i);
+      if(i<plain.length){typing=setTimeout(ch,45)}
+      else{li++;typing=setTimeout(next,1600)}
+    })();
+  })();
+}
+function revealHTML(html,n){
+  var out="",count=0,inTag=false;
+  for(var k=0;k<html.length;k++){
+    var c=html[k];
+    if(c==="<")inTag=true;
+    if(inTag){out+=c;if(c===">")inTag=false;continue}
+    if(count<n){out+=c;count++}else break;
+  }
+  var open=(out.match(/<b>/g)||[]).length-(out.match(/<\/b>/g)||[]).length;
+  if(open>0)out+="</b>";
+  return out;
+}
+
+function unlock(){
+  $("lock").classList.add("hide");
+  rate=250;
+  setTimeout(function(){
+    $("bd").classList.add("show");
+    run();
+  },800);
+}
+function run(){
+  var hb=$("hb");hb.innerHTML="";$("name").classList.remove("show");$("again").classList.remove("show");$("msg").innerHTML="";
+  var words=["Happy","Birthday"],idx=0;
+  words.forEach(function(w,wi){
+    var line=document.createElement("div");
+    w.split("").forEach(function(c){
+      var s=document.createElement("span");s.textContent=c;s.style.animationDelay=(idx*0.09)+"s";idx++;line.appendChild(s);
+    });
+    hb.appendChild(line);
+  });
+  setTimeout(function(){$("name").classList.add("show");burst();balloons()},idx*90+500);
+  setTimeout(function(){clearTimeout(typing);type()},idx*90+1800);
+}
+var panel=$("panel"),pc=$("pc"),fwRaf=0;
+function openP(html){cancelAnimationFrame(fwRaf);pc.innerHTML=html;panel.classList.add("on")}
+function closeP(){panel.classList.remove("on");cancelAnimationFrame(fwRaf);setTimeout(function(){if(!panel.classList.contains("on"))pc.innerHTML=""},500)}
+$("px").onclick=closeP;
+function hearts2(n){for(var i=0;i<n;i++)setTimeout(heart,i*50)}
+
+function cake(){
+  var c="";for(var i=0;i<5;i++)c+='<div class="cd"><i class="fl on"></i><u></u></div>';
+  openP('<h2 class="ph">Wish koro, Tabassum 🎂</h2><p class="pp" id="cp">Candle-gulo te tap kore fuuk dao 💨</p><div class="cake"><div class="cds">'+c+'</div><div class="l1"></div><div class="l2"></div><div class="pl"></div></div>');
+  var left=5;
+  pc.querySelectorAll(".cd").forEach(function(d){
+    var f=d.firstChild;
+    d.onclick=function(){
+      if(!f.classList.contains("on"))return;
+      f.classList.remove("on");left--;
+      if(left===0){$("cp").innerHTML="Tomar shob wish puro hok 💖 <b>Happy Birthday!</b>";burst();hearts2(30);balloons()}
+    };
+  });
+}
+
+function letter(){
+  openP('<div class="env" id="env"><div class="flap"></div><div class="front"></div><div class="seal">❤</div></div><div class="card" id="card"><span id="pt"></span></div><p class="pp" id="lp">Envelope-e tap koro 💌</p>');
+  var opened=false,txt="Priyo Tabassum,\n\nAjker ei din ta shudhu tomar. Tumi amar jibone eshe shob kichu alada kore diyecho: amar hashi, amar shanti, amar shob shundor mohurto.\n\nTumi jeno shobshomoy eirokom hashi-khushi thako, ei amar ekmatro dua. Jotodin achi, tomar pashe achi.\n\nHappy Birthday, amar jaan. Ami tomake onek onek bhalobashi ❤\n\nShobshomoy tomar";
+  $("env").onclick=function(){
+    if(opened)return;opened=true;this.classList.add("open");$("lp").textContent="";hearts2(10);
+    setTimeout(function(){
+      var e=$("env");if(!e)return;
+      e.style.display="none";var cd=$("card");cd.style.display="block";cd.classList.add("in");
+      var i=0;(function t(){var p=$("pt");if(!p)return;i++;p.textContent=txt.slice(0,i);if(i<txt.length)setTimeout(t,32)})();
+    },900);
+  };
+}
+
+function gift(){
+  openP('<h2 class="ph">Tomar jonno ekta surprise 🎁</h2><div class="gift" id="gb"><div class="glid"></div><div class="gbody"></div></div><p class="pp" id="gp">Tap kore kholo!</p><div class="reveal" id="rv"></div>');
+  var done=false;
+  $("gb").onclick=function(){
+    if(done)return;done=true;this.classList.add("open");burst();hearts2(40);balloons();$("gp").textContent="";
+    setTimeout(function(){var r=$("rv");if(!r)return;r.innerHTML='<div class="ily">I LOVE YOU</div><div class="sub">Tabassum ❤ tumi-i amar shobcheye boro gift</div>';r.classList.add("in")},700);
+  };
+}
+
+function fireworks(){
+  openP('<canvas id="fw"></canvas><h2 class="fwt">Happy Birthday<br>Tabassum 🎆</h2>');
+  var c=$("fw"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  var rk=[],sp=[],last=0;
+  function launch(tx,ty){rk.push({x:tx!=null?tx:Math.random()*c.width*.8+c.width*.1,y:c.height,ty:ty!=null?ty:c.height*(.15+Math.random()*.35),v:9+Math.random()*3,h:Math.random()*360})}
+  function boom(r){for(var i=0;i<70;i++){var a=Math.PI*2*i/70,s=1.5+Math.random()*4.5;sp.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,h:r.h+Math.random()*40-20})}}
+  c.onclick=function(e){launch(e.clientX,e.clientY)};
+  for(var i=0;i<3;i++)setTimeout(launch,i*400);
+  (function loop(t){
+    if(!c.isConnected||!panel.classList.contains("on"))return;
+    x.fillStyle="rgba(26,5,23,.2)";x.fillRect(0,0,c.width,c.height);
+    if(t-last>650){launch();last=t}
+    rk=rk.filter(function(r){r.y-=r.v;x.fillStyle="hsl("+r.h+",100%,70%)";x.fillRect(r.x,r.y,3,8);if(r.y<=r.ty){boom(r);return false}return true});
+    sp=sp.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l--;x.fillStyle="hsla("+p.h+",100%,65%,"+(p.l/100)+")";x.fillRect(p.x,p.y,2.6,2.6);return p.l>0});
+    fwRaf=requestAnimationFrame(loop);
+  })(0);
+}
+
+var Q=[["Ke tomake shobcheye beshi bhalobashe? 🥰","Ami ❤","Onno keu 😤"],["Tumi ki amake bhalobaso? 💭","Haan, onek ❤","Na 🙈"],["Ajker din e ekta hug paowa jabe? 🤗","Oboshyoi 🤗","Na 😝"],["Ami ki tomar shobcheye priyo manush? 💖","Hundred percent 💯","Hmm… na 🤔"]];
+function quiz(){
+  var qi=0;
+  function show(){
+    if(qi>=Q.length){
+      openP('<h2 class="ph">Result 💘</h2><div class="ily">100%</div><p class="pp">Love score: shobshomoy 100%! Tumi pass korecho 😍</p><button class="mb" id="qlv">❤ I LOVE YOU</button>');
+      burst();hearts2(30);$("qlv").onclick=love;return;
+    }
+    var q=Q[qi];
+    openP('<p class="qn">Question '+(qi+1)+'/'+Q.length+'</p><h2 class="ph">'+q[0]+'</h2><div class="qa"><button class="mb" id="qg">'+q[1]+'</button><button class="mb bad" id="qb">'+q[2]+'</button></div>');
+    $("qg").onclick=function(){hearts2(8);qi++;show()};
+    var bad=$("qb");
+    var dodge=function(e){if(e&&e.preventDefault)e.preventDefault();bad.style.transform="translate("+(Math.random()*160-80)+"px,"+(Math.random()*160-80)+"px)"};
+    bad.onpointerenter=dodge;bad.onclick=dodge;bad.ontouchstart=dodge;
+  }
+  show();
+}
+
+function love(){
+  openP('<div class="ily">I LOVE YOU</div><div class="sub">Tabassum, tumi amar shob ❤</div>');
+  burst();hearts2(60);setTimeout(burst,900);
+}
+var feats={cake:cake,letter:letter,gift:gift,fw:fireworks,quiz:quiz,love:love};
+document.querySelectorAll(".mb[data-f]").forEach(function(b){b.onclick=function(){feats[b.dataset.f]()}});
+
+/* balloons */
+var cols=["#ff4d8d","#ff9ec4","#ffd9a0","#c77dff","#ff6b6b","#ffb3cf"];
+function balloons(){
+  for(var i=0;i<14;i++)(function(i){
+    setTimeout(function(){
+      var b=document.createElement("div");b.className="balloon";
+      b.style.left=(Math.random()*92)+"vw";
+      b.style.background="radial-gradient(circle at 30% 30%,#fff8,"+cols[i%cols.length]+" 55%)";
+      b.style.setProperty("--dx",(Math.random()*80-40)+"px");
+      var d=6+Math.random()*5;b.style.animationDuration=d+"s";
+      document.body.appendChild(b);setTimeout(function(){b.remove()},d*1000);
+    },i*250);
+  })(i);
+}
+
+/* confetti */
+var cv=$("confetti"),ctx=cv.getContext("2d"),parts=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener("resize",size);
+function burst(){
+  for(var i=0;i<130;i++){
+    parts.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:Math.random()*-13-2,
+      g:.32,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*60});
+  }
+  if(!running){running=true;tick()}
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+20});
+  parts.forEach(function(p){
+    p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;p.vx*=.99;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.globalAlpha=Math.min(1,p.life/40);
+    ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();
+  });
+  if(parts.length)requestAnimationFrame(tick);else running=false;
+}
+})();
+</script>
+</body>
+</html>
